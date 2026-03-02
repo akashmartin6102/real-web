@@ -1,10 +1,12 @@
+document.body.classList.add('page-transition');
+
 const sidebar = document.getElementById('sidebar');
 const menuToggle = document.querySelector('.menu-toggle');
 if (sidebar && menuToggle) menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
 
 const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const parallaxNodes = document.querySelectorAll('.parallax');
-if (!prefersReduced) {
+if (!prefersReduced && parallaxNodes.length) {
   let ticking = false;
   const paintParallax = () => {
     const y = window.scrollY;
@@ -27,9 +29,8 @@ if (revealTargets.length) {
 }
 
 const links = [...document.querySelectorAll('[data-section-link]')];
-const sectionIds = links.map((a) => a.getAttribute('href')).filter(Boolean);
-const sections = sectionIds.map((id) => document.querySelector(id)).filter(Boolean);
-if (sections.length) {
+if (links.length) {
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   const navObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -49,8 +50,7 @@ const zoneData = {
   ],
 };
 
-function mountMap() {
-  const id = 'masterplan-map';
+function mountMap(id) {
   const el = document.getElementById(id);
   if (!el || !window.L) return;
   const map = L.map(id, { zoomControl: false }).setView([12.9714, 77.5942], 13);
@@ -64,9 +64,9 @@ function mountMap() {
   [[12.9756,77.5998,'Schools'],[12.9746,77.602,'Hospitals'],[12.9724,77.6032,'Markets']].forEach((a) => L.circleMarker([a[0],a[1]], { radius: 6, color: '#ffd37a', fillOpacity: 0.95 }).addTo(map).bindTooltip(a[2]));
   map.fitBounds(layer.getBounds().pad(0.45));
 
-  document.querySelectorAll('.legend-btn').forEach((btn) => {
+  document.querySelectorAll(`[data-map='${id}'] .legend-btn`).forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.legend-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll(`[data-map='${id}'] .legend-btn`).forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       const zone = btn.dataset.zone;
       layer.eachLayer((l) => {
@@ -77,12 +77,20 @@ function mountMap() {
     });
   });
 }
-mountMap();
+mountMap('masterplan-map');
+mountMap('explore-page-map');
 
-async function fetchJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error('Request failed'); return r.json(); }
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('Request failed');
+  return r.json();
+}
+
 async function postJSON(url, payload) {
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-  const d = await r.json(); if (!r.ok) throw new Error(d.message || 'Submission failed'); return d;
+  const d = await r.json();
+  if (!r.ok) throw new Error(d.message || 'Submission failed');
+  return d;
 }
 
 (async function hydrateData() {
@@ -96,12 +104,16 @@ async function postJSON(url, payload) {
       stats.querySelector('[data-launches]').textContent = insights.upcomingLaunches;
       stats.querySelector('[data-opportunities]').innerHTML = insights.opportunities.map((o) => `<li>${o}</li>`).join('');
     }
-    const pGrid = document.getElementById('property-grid');
-    const dGrid = document.getElementById('develop-grid');
-    const prGrid = document.getElementById('pricing-grid');
-    if (pGrid) pGrid.innerHTML = properties.map((p) => `<article class="card"><h3>${p.name}</h3><p>${p.zone} • ${p.type}</p><small>${p.tagline}</small></article>`).join('');
-    if (dGrid) dGrid.innerHTML = properties.slice(0,4).map((p, i) => `<article class="card"><h3>Phase 0${i+1}</h3><p>${p.progress}</p></article>`).join('');
-    if (prGrid) prGrid.innerHTML = properties.map((p) => `<article class="card"><h3>${p.zone}</h3><p>${p.priceFrom}</p><small>${p.plan}</small></article>`).join('');
+
+    const grids = [
+      ['property-grid', (p) => `<article class="card reveal"><h3>${p.name}</h3><p>${p.zone} • ${p.type}</p><small>${p.tagline}</small></article>`],
+      ['develop-grid', (p, i) => `<article class="card reveal"><h3>Phase 0${i + 1}</h3><p>${p.progress}</p></article>`],
+      ['pricing-grid', (p) => `<article class="card reveal"><h3>${p.zone}</h3><p>${p.priceFrom}</p><small>${p.plan}</small></article>`],
+    ];
+    grids.forEach(([id, render]) => {
+      const node = document.getElementById(id);
+      if (node) node.innerHTML = properties.map(render).join('');
+    });
   } catch (_e) {}
 })();
 
@@ -119,6 +131,8 @@ document.querySelectorAll('[data-api-form]').forEach((form) => {
       form.reset();
     } catch (err) {
       status.textContent = err.message;
-    } finally { btn.disabled = false; }
+    } finally {
+      btn.disabled = false;
+    }
   });
 });
