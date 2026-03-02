@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurea Estates | Home</title>
+  <title>Aurea Estates | Interactive Masterplan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -12,63 +12,106 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
+<a class="skip-link" href="#explore">Skip to content</a>
 <div class="app-shell">
-  <aside class="sidebar" id="sidebar" aria-label="Primary">
-    <a class="brand" href="index.html">Aurea</a>
-    <ul class="side-links">
-      <li><a aria-current="page" href="index.html"><i class="fa-solid fa-house"></i><span>Logo</span></a></li>
-      <li><a href="explore-properties.html"><i class="fa-solid fa-map-location-dot"></i><span>Explore Properties</span></a></li>
-      <li><a href="develop.html"><i class="fa-solid fa-building"></i><span>Develop</span></a></li>
-      <li><a href="pricing.html"><i class="fa-solid fa-tags"></i><span>Pricing</span></a></li>
-      <li><a href="why-invest.html"><i class="fa-solid fa-chart-line"></i><span>Why Invest</span></a></li>
-      <li><a href="about.html"><i class="fa-solid fa-circle-info"></i><span>About</span></a></li>
-      <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
-      <li><a href="book-consultation.html"><i class="fa-regular fa-calendar-check"></i><span>Book Consultation</span></a></li>
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <a class="brand" href="#home">Aurea</a>
+    <ul class="side-links" id="section-nav">
+      <li><a href="#home" data-section-link><i class="fa-solid fa-house"></i><span>Logo</span></a></li>
+      <li><a href="#explore" data-section-link><i class="fa-solid fa-map-location-dot"></i><span>Explore Properties</span></a></li>
+      <li><a href="#develop" data-section-link><i class="fa-solid fa-building"></i><span>Develop</span></a></li>
+      <li><a href="#pricing" data-section-link><i class="fa-solid fa-tags"></i><span>Pricing</span></a></li>
+      <li><a href="#invest" data-section-link><i class="fa-solid fa-chart-line"></i><span>Why Invest</span></a></li>
+      <li><a href="#about" data-section-link><i class="fa-solid fa-circle-info"></i><span>About</span></a></li>
+      <li><a href="#contact" data-section-link><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
+      <li><a href="#book" data-section-link><i class="fa-regular fa-calendar-check"></i><span>Book Consultation</span></a></li>
     </ul>
-    <div class="side-foot"><div class="avatar" aria-hidden="true">AE</div><small>Investor Mode</small></div>
+    <div class="side-foot"><div class="avatar">AE</div><small>Scroll to Explore</small></div>
   </aside>
 
-  <main class="main" id="main-content">
+  <main class="main">
     <header class="topbar">
       <button class="menu-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
-      <strong>LIVE MASTERPLAN</strong>
-      <a class="btn btn-ghost" href="book-consultation.html">Login</a>
+      <strong>INTERACTIVE MASTERPLAN</strong>
+      <a class="btn btn-ghost" href="#book">Book Now</a>
     </header>
 
-    <div class="page">
-      <section class="hero" data-parallax="0.25" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=80')">
-        <div class="hero-inner">
-          <p class="eyebrow">Live Masterplan v3</p>
-          <h1>The Meridian <span class="gold">Footprint.</span></h1>
-          <p>Dynamic real-estate dashboard with map-first discovery, pricing intelligence and booking workflows.</p>
-          <a class="btn btn-gold" href="explore-properties.html"><i class="fa-solid fa-compass"></i>Explore now</a>
+    <section id="home" class="section hero parallax" data-parallax="0.23" style="background-image:url('https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1800&q=80')">
+      <div class="hero-inner">
+        <p class="eyebrow">Live masterplan platform</p>
+        <h1>The Meridian <span class="gold">Footprint.</span></h1>
+        <p>Scroll through a premium real-estate experience featuring zone intelligence, pricing transparency, development milestones, and instant advisory booking.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#explore">Start Exploring</a>
+          <a class="btn btn-ghost" href="#invest">View Insights</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section-title" style="margin-top:1rem" data-insights>
-        <h2>Market Snapshot</h2>
-        <a class="btn btn-ghost" href="pricing.html">View pricing</a>
-      </section>
-      <section class="grid grid-4 stats" data-insights>
+    <section id="explore" class="section reveal">
+      <div class="section-head"><h2>Explore Properties</h2><p>Live map with zone overlays and landmark context.</p></div>
+      <div class="map-stage">
+        <div id="masterplan-map" aria-label="Masterplan map"></div>
+        <aside class="legend" data-map="masterplan-map">
+          <h3>Zone Focus</h3>
+          <button class="legend-btn" data-zone="Premier">Premier <span class="dot blue"></span></button>
+          <button class="legend-btn" data-zone="Villas">Villas <span class="dot green"></span></button>
+          <button class="legend-btn" data-zone="Commercial">Commercial <span class="dot violet"></span></button>
+          <button class="legend-btn" data-zone="Amenities/Clubhouse">Amenities/Clubhouse <span class="dot gold-dot"></span></button>
+        </aside>
+      </div>
+      <div class="grid grid-4" id="property-grid"></div>
+    </section>
+
+    <section id="develop" class="section strip parallax reveal" data-parallax="0.14" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80')">
+      <div class="overlay"></div>
+      <div class="section-head relative"><h2>Develop</h2><p>Phase-by-phase progress visibility.</p></div>
+      <div class="grid grid-4 relative" id="develop-grid"></div>
+    </section>
+
+    <section id="pricing" class="section reveal">
+      <div class="section-head"><h2>Pricing</h2><p>Transparent options by zone and inventory class.</p></div>
+      <div class="grid grid-4" id="pricing-grid"></div>
+    </section>
+
+    <section id="invest" class="section reveal" data-insights>
+      <div class="section-head"><h2>Why Invest</h2><p>Live market metrics & curated opportunity desk.</p></div>
+      <div class="grid grid-4 stats">
         <article class="card"><strong data-occupancy>--</strong><span>Occupancy</span></article>
-        <article class="card"><strong data-yield>--</strong><span>Average Yield</span></article>
+        <article class="card"><strong data-yield>--</strong><span>Avg. Yield</span></article>
         <article class="card"><strong data-units>--</strong><span>Delivered Units</span></article>
         <article class="card"><strong data-launches>--</strong><span>Upcoming Launches</span></article>
-      </section>
-      <article class="card" data-insights style="margin-top:1rem"><h3>Opportunity Desk</h3><ul data-opportunities></ul></article>
+      </div>
+      <article class="card"><h3>Opportunity Desk</h3><ul data-opportunities></ul></article>
+    </section>
 
-      <section class="map-stage" style="margin-top:1rem">
-        <div id="home-masterplan-map" aria-label="Home masterplan map"></div>
-        <aside class="legend" data-map="home-masterplan-map" aria-label="Home map zone filter">
-          <h3>Home Zone Focus</h3>
-          <button class="legend-btn" data-zone="Premier">Premier <span class="dot" style="background:#4f9dff"></span></button>
-          <button class="legend-btn" data-zone="Villas">Villas <span class="dot" style="background:#4fd68d"></span></button>
-          <button class="legend-btn" data-zone="Commercial">Commercial <span class="dot" style="background:#c487ff"></span></button>
-          <button class="legend-btn" data-zone="Amenities/Clubhouse">Amenities/Clubhouse <span class="dot" style="background:#d5ad63"></span></button>
-        </aside>
-      </section>
-    </div>
+    <section id="about" class="section reveal">
+      <div class="section-head"><h2>About</h2><p>Institutional-grade development execution with resident-first design.</p></div>
+      <div class="card"><p>Aurea Estates combines architecture, infrastructure strategy, and investor analytics to create high-performing urban communities with sustainable value growth.</p></div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <div class="section-head"><h2>Contact</h2><p>Connect directly with our advisory desk.</p></div>
+      <form class="form" data-api-form="/api/contact">
+        <label>Name<input name="name" required /></label>
+        <label>Email<input name="email" type="email" required /></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button type="submit" class="btn btn-gold">Send Inquiry</button>
+        <p class="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="book" class="section reveal">
+      <div class="section-head"><h2>Book Consultation</h2><p>Schedule your strategy session instantly.</p></div>
+      <form class="form" data-api-form="/api/consultations">
+        <label>Full Name<input name="fullName" required /></label>
+        <label>Email<input name="email" type="email" required /></label>
+        <label>Date<input name="date" type="date" required /></label>
+        <label>Purpose<select name="purpose" required><option value="">Select</option><option>Residential Purchase</option><option>Commercial Investment</option><option>Payment Planning</option></select></label>
+        <button type="submit" class="btn btn-gold">Confirm Slot</button>
+        <p class="status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
